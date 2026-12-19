@@ -2,101 +2,38 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090d14"><meta name="description" content="Theo dõi lịch sử kết quả Tài Xỉu Sunwin">
-<link rel="manifest" href="manifest.webmanifest">
-<title>SUNWIN HISTORY</title>
+<meta name="theme-color" content="#030817"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><title>SUNWIN HISTORY</title>
 <style>
-:root{color-scheme:dark;--bg:#090d14;--panel:#121a27;--panel2:#192536;--line:#263449;--muted:#93a4ba;--text:#f2f6fc;--gold:#ffbd55;--blue:#55b7ff;--green:#4dd69a;--red:#ff647c}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1a2a40 0,transparent 55%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-.wrap{max-width:760px;margin:auto;padding:18px 15px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 18px}.brand{font-weight:900;letter-spacing:1.4px;font-size:21px}.sub{color:var(--muted);font-size:11px;letter-spacing:1.5px;margin-top:3px}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 10px;color:var(--muted);font-size:11px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:6px}.dot.ok{background:var(--green)}.dot.bad{background:var(--red)}
-.card{background:linear-gradient(145deg,#172335,#101722);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 12px 32px #0003}.label{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:1.2px}.latest{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.session{font-size:13px;color:var(--muted);margin-top:7px}.result{font-size:27px;font-weight:900;letter-spacing:1px}.result.tai{color:var(--gold)}.result.xiu{color:var(--blue)}.dice{display:flex;gap:7px}.die{width:42px;height:42px;border-radius:11px;background:#e9eef6;color:#101722;display:grid;place-items:center;font-size:20px;font-weight:900;box-shadow:inset 0 -3px #c5cfdd}.total{font-size:12px;color:var(--muted);text-align:right;margin-top:8px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#0c131e;border:1px solid var(--line);border-radius:13px;padding:12px}.num{font-size:23px;font-weight:850;margin-top:5px}.gold{color:var(--gold)}.blue{color:var(--blue)}.muted{color:var(--muted)}.bar{height:9px;background:#263449;border-radius:20px;overflow:hidden;display:flex;margin-top:12px}.bar .t{background:var(--gold)}.bar .x{background:var(--blue)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.btn{border:1px solid #34465e;background:#1c2b40;color:var(--text);padding:11px 14px;border-radius:12px;font-weight:750;font-size:13px}.btn.primary{background:#f2ad42;color:#17120a;border:0}.btn:disabled{opacity:.5}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}.table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}.table th{text-align:left;color:var(--muted);font-weight:600;padding:10px 5px;border-bottom:1px solid var(--line)}.table td{padding:11px 5px;border-bottom:1px solid #202c3d}.tag{font-size:11px;font-weight:800;padding:5px 8px;border-radius:7px}.tag.tai{background:#5a411c;color:#ffd28a}.tag.xiu{background:#183d5c;color:#9bd7ff}.empty{text-align:center;color:var(--muted);padding:22px 8px}.foot{text-align:center;color:#65758b;font-size:11px;padding:18px 5px}
-input{background:#0c131e;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%;margin-top:7px}
-@media(max-width:390px){.die{width:35px;height:35px}.result{font-size:23px}.num{font-size:20px}.wrap{padding:13px 11px 30px}}
-</style></head>
-<body><main class="wrap">
-<header class="top"><div><div class="brand">SUNWIN HISTORY</div><div class="sub">TAI XIU • LỊCH SỬ PHIÊN</div></div><div class="pill"><span id="dot" class="dot"></span><span id="state">Đang kết nối</span></div></header>
-<section class="card">
- <div class="label">KẾT QUẢ MỚI NHẤT</div>
- <div class="latest"><div><div id="result" class="result">Chưa có dữ liệu</div><div id="session" class="session">Chưa nhận được phiên nào</div></div><div><div class="dice"><div id="d1" class="die">–</div><div id="d2" class="die">–</div><div id="d3" class="die">–</div></div><div id="total" class="total">Tổng: –</div></div></div>
- <div class="actions"><button id="refresh" class="btn primary">↻ Cập nhật ngay</button><button id="auto" class="btn">Tự cập nhật: BẬT</button></div>
- <div id="updated" class="note">Chưa cập nhật lần nào.</div>
-</section>
-<section class="card"><div class="label">THỐNG KÊ CÁC PHIÊN ĐÃ LƯU TRÊN MÁY</div>
- <div class="grid" style="margin-top:12px"><div class="stat"><div class="label">TỔNG PHIÊN</div><div id="count" class="num">0</div></div><div class="stat"><div class="label">TÀI</div><div id="tai" class="num gold">0</div></div><div class="stat"><div class="label">XỈU</div><div id="xiu" class="num blue">0</div></div></div>
- <div class="bar"><div id="taiBar" class="t" style="width:0%"></div><div id="xiuBar" class="x" style="width:0%"></div></div>
- <div class="row note"><span id="taiPct">Tài 0%</span><span id="xiuPct">Xỉu 0%</span></div>
-</section>
-<section class="card"><div class="row"><div class="label">LỊCH SỬ GẦN ĐÂY</div><div id="shown" class="muted" style="font-size:11px">0 phiên</div></div>
- <div id="empty" class="empty">Chưa có dữ liệu. Nhấn “Cập nhật ngay” để thử kết nối API.</div>
- <div style="overflow:auto"><table class="table" id="tbl" hidden><thead><tr><th>Phiên</th><th>Xúc xắc</th><th>Tổng</th><th>Kết quả</th></tr></thead><tbody id="rows"></tbody></table></div>
- <div class="actions"><button id="export" class="btn">Xuất CSV</button><button id="clear" class="btn">Xóa lịch sử trên máy</button></div>
-</section>
-<section class="card"><div class="label">NGUỒN DỮ LIỆU</div><div class="note">API bên thứ ba (không phải API chính thức của Sunwin). Ứng dụng chỉ đọc kết quả và lưu các phiên quan sát được từ lúc bắt đầu chạy. Nếu trình duyệt chặn CORS hoặc máy chủ ngừng hoạt động, dữ liệu sẽ không cập nhật.</div>
- <label class="note" for="endpoint">Địa chỉ API</label><input id="endpoint" value="https://sunwinsaygex-8616.onrender.com/api/taixiu/sunwin" autocomplete="off">
- <div class="note">Không nhập mật khẩu, OTP hoặc thông tin đăng nhập Sunwin vào ứng dụng này.</div>
-</section>
-<footer class="foot">SUNWIN HISTORY • Công cụ thống kê lịch sử, không dự đoán chắc chắn và không đặt cược.</footer>
-</main>
+:root{color-scheme:dark;--bg:#020611;--panel:#071326;--line:#26364e;--muted:#91a0b6;--gold:#f59a23;--blue:#38a9ff;--green:#30d49a;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#0c1b36 0, #020611 55%);color:#eef4ff;font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:22px 16px 40px;max-width:760px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 20px}h1{font-size:24px;letter-spacing:1px;margin:0}.sub{font-size:11px;letter-spacing:2px;color:var(--muted);margin-top:3px}.status{font-size:12px;color:#fbbf24;border:1px solid #70521f;border-radius:30px;padding:8px 10px;white-space:nowrap}
+.panel{background:linear-gradient(145deg,rgba(8,22,43,.97),rgba(2,9,22,.98));border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0005}.eyebrow{font-size:11px;letter-spacing:1.5px;color:var(--muted);font-weight:700;margin-bottom:12px}.latest{display:flex;align-items:center;justify-content:space-between;gap:10px}.latest strong{font-size:28px}.dice{display:flex;gap:7px}.die{width:44px;height:44px;display:grid;place-items:center;background:#172538;border:1px solid #34445a;border-radius:12px;font-size:22px;font-weight:800}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{border:1px solid var(--line);border-radius:14px;padding:12px}.stat small{display:block;color:var(--muted);font-size:11px;letter-spacing:1px;font-weight:700}.stat b{font-size:25px;display:block;margin-top:3px}.tai{color:var(--gold)}.xiu{color:var(--blue)}
+label{display:block;color:#aab8cc;font-size:13px;margin:12px 0 6px}input,select{width:100%;background:#07101f;border:1px solid #35445a;color:white;border-radius:12px;padding:13px;font-size:16px;min-height:48px} .diceinputs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}button{border:0;border-radius:13px;padding:13px 16px;font-size:14px;font-weight:750;color:#fff;background:#263950;min-height:46px}button.primary{background:linear-gradient(100deg,#a64d0c,#e68b19)}button.danger{background:#49202a;color:#ffc5ce}button:active{transform:scale(.98)}
+.list{display:flex;flex-direction:column;gap:8px}.item{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border:1px solid #223149;border-radius:13px;padding:11px 12px}.pill{display:inline-block;border-radius:20px;padding:5px 10px;font-weight:800;font-size:12px}.pill.tai{background:#4b310e;color:#ffc15a}.pill.xiu{background:#102f4d;color:#72c5ff}.right{text-align:right}.empty{text-align:center;color:var(--muted);padding:20px 8px}.footer{text-align:center;color:#718198;font-size:11px;margin:22px 0}.notice{color:#aab8cc;font-size:12px;line-height:1.55}.bar{height:9px;background:#132238;border-radius:20px;overflow:hidden;display:flex;margin:12px 0}.bar .bt{background:var(--gold)}.bar .bx{background:var(--blue)}
+@media(max-width:380px){body{padding:16px 11px}.panel{padding:14px}.latest strong{font-size:23px}.die{width:38px;height:40px}}
+</style></head><body>
+<header><div><h1>SUNWIN HISTORY</h1><div class="sub">TÀI XỈU · LỊCH SỬ PHIÊN</div></div><div class="status">● Chế độ lưu trên máy</div></header>
+<section class="panel"><div class="eyebrow">KẾT QUẢ MỚI NHẤT ĐÃ NHẬP</div><div class="latest"><div><strong id="latestResult">Chưa có dữ liệu</strong><div class="muted" id="latestMeta">Nhập kết quả để bắt đầu lưu lịch sử</div></div><div class="right"><div class="dice"><div class="die" id="d1">–</div><div class="die" id="d2">–</div><div class="die" id="d3">–</div></div><div class="muted" id="latestTotal">Tổng: –</div></div></div></section>
+<section class="panel"><div class="eyebrow">THÊM KẾT QUẢ PHIÊN</div><label for="session">Mã phiên (không bắt buộc)</label><input id="session" placeholder="Ví dụ: 123456" inputmode="numeric" maxlength="30"><label>Điểm 3 viên xúc xắc</label><div class="diceinputs"><select id="a" aria-label="Xúc xắc 1"></select><select id="b" aria-label="Xúc xắc 2"></select><select id="c" aria-label="Xúc xắc 3"></select></div><div class="muted" id="preview" style="margin-top:10px">Chọn 3 viên để xem tổng và phân loại.</div><div class="btnrow"><button class="primary" id="add">＋ Lưu kết quả</button><button id="clearForm">Làm trống</button></div></section>
+<section class="panel"><div class="eyebrow">THỐNG KÊ CÁC PHIÊN ĐÃ LƯU TRÊN MÁY</div><div class="grid"><div class="stat"><small>TỔNG PHIÊN</small><b id="count">0</b></div><div class="stat"><small>TÀI</small><b class="tai" id="tc">0</b></div><div class="stat"><small>XỈU</small><b class="xiu" id="xc">0</b></div><div class="stat"><small>BỘ BA</small><b id="bc">0</b></div></div><div class="bar"><div class="bt" id="tb" style="width:0"></div><div class="bx" id="xb" style="width:0"></div></div><div class="muted" style="display:flex;justify-content:space-between"><span id="tp">Tài 0%</span><span id="xp">Xỉu 0%</span></div></section>
+<section class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><div class="eyebrow" style="margin:0">LỊCH SỬ GẦN ĐÂY</div><span class="muted" id="shown">0 phiên</span></div><div class="list" id="history" style="margin-top:12px"><div class="empty">Chưa có dữ liệu. Hãy nhập kết quả ở phía trên.</div></div><div class="btnrow"><button id="csv">Xuất CSV</button><button class="danger" id="wipe">Xóa lịch sử trên máy</button></div></section>
+<section class="panel"><div class="eyebrow">LƯU Ý VỀ DỮ LIỆU</div><div class="notice">Bản 2.0 lưu các kết quả bạn tự nhập trong bộ nhớ trình duyệt của điện thoại này. Bản này chưa kết nối API Sunwin và không tự lấy kết quả trực tiếp. Kết quả bộ ba (ba viên giống nhau) được ghi riêng, không gộp vào Tài/Xỉu. Nếu xóa dữ liệu trình duyệt hoặc đổi thiết bị, lịch sử có thể mất; hãy xuất CSV để sao lưu. Thống kê chỉ mô tả kết quả đã qua, không dự đoán phiên tiếp theo và không bảo đảm kết quả cược.</div></section>
+<div class="footer">SUNWIN HISTORY · Công cụ ghi chép và thống kê lịch sử</div>
 <script>
-const DEFAULT_API='https://sunwinsaygex-8616.onrender.com/api/taixiu/sunwin';
-const $=id=>document.getElementById(id);
-let records=JSON.parse(localStorage.getItem('swh_records')||'{}');
-let auto=true,busy=false,timer=null;
-$('endpoint').value=localStorage.getItem('swh_endpoint')||DEFAULT_API;
-function save(){localStorage.setItem('swh_records',JSON.stringify(records));}
-function norm(o){
- const get=(...keys)=>{for(const k of keys){if(o[k]!==undefined&&o[k]!==null)return o[k]}return null};
- const session=get('phien','Phiên','session','session_id','id');
- const a=Number(get('xuc_xac_1','Xúc_xắc_1','Xúc_xắc_1','dice1','dice_1'));
- const b=Number(get('xuc_xac_2','Xúc_xắc_2','dice2','dice_2'));
- const c=Number(get('xuc_xac_3','Xúc_xắc_3','dice3','dice_3'));
- const sumRaw=get('tong','Tổng','total','sum');
- const sum=sumRaw===null?a+b+c:Number(sumRaw);
- if(session===null||![a,b,c].every(n=>Number.isInteger(n)&&n>=1&&n<=6)||!Number.isInteger(sum)||sum<3||sum>18||sum!==a+b+c) throw new Error('JSON API thiếu hoặc sai trường phiên/xúc xắc/tổng.');
- return {session:String(session),a,b,c,sum,result:sum>=11?'TÀI':'XỈU',seen:new Date().toISOString()};
-}
-function extract(json){
- if(Array.isArray(json)) return json.map(norm);
- if(json&&Array.isArray(json.data)) return json.data.map(norm);
- if(json&&Array.isArray(json.history)) return json.history.map(norm);
- return [norm(json)];
-}
-async function fetchData(){
- if(busy)return;busy=true;$('refresh').disabled=true;setState('Đang tải…','wait');
- try{
-  const endpoint=$('endpoint').value.trim();if(!endpoint.startsWith('https://'))throw new Error('Chỉ chấp nhận API HTTPS.');
-  localStorage.setItem('swh_endpoint',endpoint);
-  const ctrl=new AbortController();const timeout=setTimeout(()=>ctrl.abort(),15000);
-  let res;try{res=await fetch(endpoint,{method:'GET',headers:{'Accept':'application/json'},cache:'no-store',signal:ctrl.signal})}finally{clearTimeout(timeout)}
-  if(!res.ok)throw new Error('Máy chủ trả HTTP '+res.status);
-  const json=await res.json();const items=extract(json);
-  let added=0;for(const r of items){if(!records[r.session])added++;records[r.session]=r}
-  const sorted=Object.values(records).sort((x,y)=>String(x.session).localeCompare(String(y.session),undefined,{numeric:true}));
-  records={};sorted.slice(-1000).forEach(r=>records[r.session]=r);save();render();
-  setState('Đã kết nối','ok');$('updated').textContent=`Cập nhật ${new Date().toLocaleTimeString('vi-VN')} • ${added?added+' phiên mới':'không có phiên mới'}`;
- }catch(e){
-  const msg=e.name==='AbortError'?'API quá thời gian phản hồi.':(e.message||'Không thể kết nối.');
-  setState('Chưa kết nối','bad');$('updated').textContent='Lỗi: '+msg+' Nếu có thông báo CORS, cần API hỗ trợ CORS hoặc một máy chủ trung gian an toàn.';
- }finally{busy=false;$('refresh').disabled=false}
-}
-function setState(s,kind){$('state').textContent=s;$('dot').className='dot '+(kind==='ok'?'ok':kind==='bad'?'bad':'')}
-function render(){
- const arr=Object.values(records).sort((x,y)=>String(y.session).localeCompare(String(x.session),undefined,{numeric:true}));
- const last=arr[0];if(last){$('result').textContent=last.result;$('result').className='result '+(last.result==='TÀI'?'tai':'xiu');$('session').textContent='Phiên #'+last.session;['a','b','c'].forEach((k,i)=>$('d'+(i+1)).textContent=last[k]);$('total').textContent='Tổng: '+last.sum}
- const vals=Object.values(records),t=vals.filter(x=>x.result==='TÀI').length,x=vals.length-t,tp=vals.length?t/vals.length*100:0,xp=vals.length?x/vals.length*100:0;
- $('count').textContent=vals.length;$('tai').textContent=t;$('xiu').textContent=x;$('taiPct').textContent='Tài '+tp.toFixed(1)+'%';$('xiuPct').textContent='Xỉu '+xp.toFixed(1)+'%';$('taiBar').style.width=tp+'%';$('xiuBar').style.width=xp+'%';$('shown').textContent=arr.length+' phiên';
- $('empty').hidden=arr.length>0;$('tbl').hidden=arr.length===0;
- $('rows').innerHTML=arr.slice(0,100).map(r=>`<tr><td>#${esc(r.session)}</td><td>${r.a}-${r.b}-${r.c}</td><td>${r.sum}</td><td><span class="tag ${r.result==='TÀI'?'tai':'xiu'}">${r.result}</span></td></tr>`).join('');
-}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function schedule(){clearInterval(timer);if(auto)timer=setInterval(fetchData,10000)}
-$('refresh').onclick=fetchData;
-$('auto').onclick=()=>{auto=!auto;$('auto').textContent='Tự cập nhật: '+(auto?'BẬT':'TẮT');schedule();if(auto)fetchData()};
-$('endpoint').onchange=()=>localStorage.setItem('swh_endpoint',$('endpoint').value.trim());
-$('clear').onclick=()=>{if(confirm('Xóa toàn bộ lịch sử đã lưu trên điện thoại?')){records={};save();render()}};
-$('export').onclick=()=>{const arr=Object.values(records);if(!arr.length){alert('Chưa có dữ liệu để xuất.');return}const csv=['Phien,Xuc_xac_1,Xuc_xac_2,Xuc_xac_3,Tong,Ket_qua',...arr.map(r=>[r.session,r.a,r.b,r.c,r.sum,r.result].join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='sunwin-history.csv';a.click();URL.revokeObjectURL(a.href)};
-render();fetchData();schedule();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+const $=id=>document.getElementById(id), KEY='sunwin_history_v2';let rows=[];
+['a','b','c'].forEach(id=>{for(let n=1;n<=6;n++){let o=document.createElement('option');o.value=n;o.textContent=n;$(id).appendChild(o)}});
+try{rows=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(rows))rows=[]}catch(e){rows=[]}
+function side(total,dice){if(dice&&dice[0]===dice[1]&&dice[1]===dice[2])return 'Bộ ba';return total>=11?'Tài':'Xỉu'}
+function preview(){let v=['a','b','c'].map(x=>Number($(x).value));let t=v.reduce((x,y)=>x+y,0);$('preview').textContent=`Tổng ${t} · ${side(t,v)} (bộ ba được tách riêng)`}
+['a','b','c'].forEach(x=>$(x).addEventListener('change',preview));preview();
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(rows));return true}catch(e){alert('Không thể lưu bộ nhớ trình duyệt. Hãy kiểm tra dung lượng hoặc cài đặt trình duyệt.');return false}}
+function render(){let n=rows.length,t=rows.filter(r=>r.side==='Tài').length,x=rows.filter(r=>r.side==='Xỉu').length,z=rows.filter(r=>r.side==='Bộ ba').length;$('count').textContent=n;$('tc').textContent=t;$('xc').textContent=x;$('bc').textContent=z;$('tp').textContent=`Tài ${n?(t/n*100).toFixed(1):'0.0'}%`;$('xp').textContent=`Xỉu ${n?(x/n*100).toFixed(1):'0.0'}%`;$('tb').style.width=(n?t/n*100:0)+'%';$('xb').style.width=(n?x/n*100:0)+'%';$('shown').textContent=n+' phiên';
+if(n){let r=rows[0];$('latestResult').textContent=r.side;$('latestResult').className=r.side==='Tài'?'tai':(r.side==='Xỉu'?'xiu':'');$('latestMeta').textContent=`Phiên ${r.session||'không ghi mã'} · ${r.time}`;r.dice.forEach((v,i)=>$('d'+(i+1)).textContent=v);$('latestTotal').textContent='Tổng: '+r.total}else{$('latestResult').textContent='Chưa có dữ liệu';$('latestResult').className='';$('latestMeta').textContent='Nhập kết quả để bắt đầu lưu lịch sử';['d1','d2','d3'].forEach(id=>$(id).textContent='–');$('latestTotal').textContent='Tổng: –'}
+let h=$('history');h.innerHTML='';if(!n){h.innerHTML='<div class="empty">Chưa có dữ liệu. Hãy nhập kết quả ở phía trên.</div>';return}rows.slice(0,100).forEach((r,i)=>{let el=document.createElement('div');el.className='item';let left=document.createElement('div');let strong=document.createElement('strong');strong.textContent=`${r.session?'Phiên '+r.session:'Phiên không mã'}`;let meta=document.createElement('div');meta.className='muted';meta.textContent=`${r.time} · Xúc xắc ${r.dice.join(' – ')} · Tổng ${r.total}`;left.append(strong,meta);let right=document.createElement('div');right.className='right';let pill=document.createElement('span');pill.className='pill '+(r.side==='Tài'?'tai':(r.side==='Xỉu'?'xiu':''));pill.textContent=r.side;let del=document.createElement('button');del.textContent='×';del.title='Xóa phiên này';del.style.cssText='display:block;margin:5px 0 0 auto;padding:3px 10px;min-height:28px';del.addEventListener('click',()=>{if(confirm('Xóa kết quả này?')){rows.splice(i,1);persist();render()}});right.append(pill,del);el.append(left,right);h.appendChild(el)})}
+$('add').addEventListener('click',()=>{let dice=['a','b','c'].map(id=>Number($(id).value));let total=dice.reduce((a,b)=>a+b,0);let session=$('session').value.trim();if(session&&rows.some(r=>r.session===session)){if(!confirm('Mã phiên này đã có. Bạn vẫn muốn lưu thêm?'))return}let now=new Date();let time=now.toLocaleString('vi-VN');rows.unshift({session,dice,total,side:side(total,dice),time,created:now.toISOString()});if(persist()){ $('session').value='';render();$('preview').textContent=`Đã lưu: ${dice.join(' – ')} · Tổng ${total} · ${side(total,dice)}`;window.scrollTo({top:0,behavior:'smooth'})}});
+$('clearForm').addEventListener('click',()=>{$('session').value='';['a','b','c'].forEach(id=>$(id).value='1');preview()});
+$('wipe').addEventListener('click',()=>{if(confirm('Bạn chắc chắn muốn xóa toàn bộ lịch sử đã lưu trên điện thoại này?')){rows=[];persist();render()}});
+$('csv').addEventListener('click',()=>{if(!rows.length){alert('Chưa có dữ liệu để xuất.');return}let lines=[['Mã phiên','Xúc xắc 1','Xúc xắc 2','Xúc xắc 3','Tổng','Kết quả','Thời gian'],...rows.map(r=>[r.session,...r.dice,r.total,r.side,r.time])];let csv='\ufeff'+lines.map(a=>a.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let blob=new Blob([csv],{type:'text/csv;charset=utf-8'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='sunwin-history.csv';a.click();URL.revokeObjectURL(url)});
+render();if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 </script></body></html>
