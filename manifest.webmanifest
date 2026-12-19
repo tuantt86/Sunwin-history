@@ -1,0 +1,9 @@
+{
+  "name": "SUNWIN HISTORY",
+  "short_name": "Sunwin History",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090d14",
+  "theme_color": "#090d14",
+  "description": "Theo dõi lịch sử kết quả Tài Xỉu"
+}
